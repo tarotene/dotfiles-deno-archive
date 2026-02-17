@@ -34,8 +34,7 @@ deno task setup             # Apply all changes
 | `deno task install-packages`  | Install APT and Cargo packages  |
 | `deno task create-symlinks`   | Create config file symlinks     |
 | `deno task install-dev-tools` | Install development tools       |
-| `deno task install-font`      | Install FiraCode Nerd Font      |
-| `deno task fix-ssh`           | Fix SSH directory permissions   |
+| `deno task install-fonts`     | Install Nerd Fonts from config  |
 
 All tasks support `--dry-run` (`-n`) and `--help` (`-h`).
 

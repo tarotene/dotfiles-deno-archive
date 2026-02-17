@@ -1,0 +1,4 @@
+# Nerd Fonts to install (one per line)
+# Available fonts: https://github.com/ryanoasis/nerd-fonts/releases
+# Font name must match the release archive name (without .zip)
+FiraCode

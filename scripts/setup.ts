@@ -19,9 +19,8 @@ if (import.meta.main) {
 
   const results: ScriptResult[] = [];
 
-  // TODO: Phase 1+ — invoke sub-scripts in order:
-  //   fix-ssh-permissions, install-firacode-font,
-  //   create-symlinks, install-packages, install-dev-tools
+  // TODO: Phase 2+ — invoke sub-scripts in order:
+  //   install-fonts, create-symlinks, install-packages, install-dev-tools
   results.push(okResult("setup orchestrator initialized"));
 
   printSummary(results);

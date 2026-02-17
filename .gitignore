@@ -27,6 +27,9 @@ id_rsa*
 Thumbs.db
 Desktop.ini
 
+# Local config (user-specific, not committed)
+packages/declarative/fonts.txt
+
 # Temporary
 *.tmp
 *.bak
