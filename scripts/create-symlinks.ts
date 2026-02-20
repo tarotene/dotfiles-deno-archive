@@ -3,6 +3,7 @@ import { parseArgs } from "@std/cli/parse-args";
 import { dirname, fromFileUrl, join } from "@std/path";
 import {
   assertSupportedPlatform,
+  type CommonOptions,
   errResult,
   exitCode,
   info,
@@ -18,9 +19,7 @@ const DESCRIPTION = "Create symlinks for dotfiles configuration files.";
 const REPO_ROOT = fromFileUrl(new URL("../", import.meta.url));
 const LINKS_CONF = join(REPO_ROOT, "config", "links.conf");
 
-interface Options {
-  dryRun: boolean;
-  help: boolean;
+interface Options extends CommonOptions {
   force: boolean;
 }
 
@@ -68,6 +67,7 @@ if (import.meta.main) {
 
   for (const spec of specs) {
     const sourcePath = join(REPO_ROOT, spec.source);
+    // NOTE: only literal "$HOME" is expanded here; "${HOME}" or other shell forms are not handled.
     const targetPath = spec.target.replace("$HOME", home);
     const label = `${spec.source} -> ${targetPath}`;
 
@@ -104,7 +104,6 @@ if (import.meta.main) {
       if (existing === sourcePath) {
         // Correct symlink: skip
         info(`already linked: ${label}`);
-        results.push(okResult(`already linked: ${label}`));
       } else if (opts.force) {
         // Wrong symlink + --force: remove and relink
         if (opts.dryRun) {

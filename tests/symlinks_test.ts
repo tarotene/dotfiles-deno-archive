@@ -81,3 +81,11 @@ Deno.test("parseLinksConf throws on empty target", () => {
     "Empty source or target",
   );
 });
+
+Deno.test("parseLinksConf throws on multiple '<-' separators", () => {
+  assertThrows(
+    () => parseLinksConf("foo <- bar <- baz\n"),
+    Error,
+    "multiple",
+  );
+});

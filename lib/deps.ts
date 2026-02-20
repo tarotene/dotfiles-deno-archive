@@ -26,6 +26,9 @@ export function parseLinksConf(content: string): SymlinkSpec[] {
     if (idx === -1) {
       throw new Error(`Malformed line in links.conf (missing "<-"): "${line}"`);
     }
+    if (line.lastIndexOf("<-") !== idx) {
+      throw new Error(`Malformed line in links.conf (multiple "<-" separators): "${line}"`);
+    }
     const source = line.slice(0, idx).trim();
     const target = line.slice(idx + 2).trim();
     if (source === "" || target === "") {
