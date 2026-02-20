@@ -4,10 +4,9 @@
     "install-packages": "deno run --allow-all scripts/install-packages.ts",
     "create-symlinks": "deno run --allow-all scripts/create-symlinks.ts",
     "install-dev-tools": "deno run --allow-all scripts/install-dev-tools.ts",
-    "install-font": "deno run --allow-all scripts/install-firacode-font.ts",
-    "fix-ssh": "deno run --allow-all scripts/fix-ssh-permissions.ts",
+    "install-fonts": "deno run --allow-all scripts/install-fonts.ts",
     "check": "deno check lib/**/*.ts scripts/**/*.ts tests/**/*.ts",
-    "test": "deno test --allow-read --allow-env tests/",
+    "test": "deno test --allow-read --allow-env --allow-run tests/",
     "compile": "deno compile --allow-all --output dist/setup scripts/setup.ts"
   },
   "imports": {
