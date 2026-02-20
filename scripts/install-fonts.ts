@@ -13,6 +13,7 @@ import {
   printSummary,
   printUsageAndExit,
   type ScriptResult,
+  warn,
 } from "../lib/mod.ts";
 
 const DESCRIPTION = "Install Nerd Fonts listed in packages/declarative/fonts.txt.";
@@ -25,8 +26,8 @@ if (import.meta.main) {
   const opts = parseCommonArgs();
   if (opts.help) printUsageAndExit("install-fonts", DESCRIPTION);
 
-  await assertSupportedPlatform();
-  info(`Installing fonts${opts.dryRun ? " (dry-run)" : ""}...`);
+  const platform = await assertSupportedPlatform();
+  info(`Installing fonts on ${platform.distro}${opts.dryRun ? " (dry-run)" : ""}...`);
 
   const results: ScriptResult[] = [];
 
@@ -113,14 +114,20 @@ if (import.meta.main) {
       continue;
     }
 
-    await Deno.remove(zipPath);
+    try {
+      await Deno.remove(zipPath);
+    } catch {
+      warn(`failed to remove ${zipPath}`);
+    }
     results.push(okResult(`installed ${font}`));
   }
 
   // 6. Rebuild font cache
+  const hasInstalledFont = results.some((r) => r.ok && r.message.startsWith("installed "));
+
   if (opts.dryRun) {
     info("[dry-run] fc-cache -fv");
-  } else {
+  } else if (hasInstalledFont) {
     info("Rebuilding font cache...");
     const fcCache = new Deno.Command("fc-cache", {
       args: ["-fv"],
@@ -133,6 +140,8 @@ if (import.meta.main) {
     } else {
       results.push(okResult("font cache rebuilt"));
     }
+  } else {
+    info("No fonts were installed. Skipping font cache rebuild.");
   }
 
   printSummary(results);
