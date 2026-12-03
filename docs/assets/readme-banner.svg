@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="Banner: dotfiles-deno-archive">
+  <title>Banner: dotfiles-deno-archive</title>
+  <rect width="960" height="240" fill="#8a2b4b"/>
+  <rect x="24" y="24" width="912" height="192" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="480" y="118" text-anchor="middle" font-family="monospace" font-size="44" fill="#ffffff">dotfiles-deno-archive</text>
+  <text x="480" y="168" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.9">A dotfiles setup tool written in TypeScript</text>
+</svg>
