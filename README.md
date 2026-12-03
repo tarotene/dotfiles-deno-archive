@@ -1,73 +1,29 @@
-# dotfiles
+<p align="center">
+  <img src="docs/assets/readme-banner.svg" alt="Generated banner showing the repository name dotfiles-deno-archive" width="480">
+</p>
 
-Type-safe dotfiles manager built with Deno and dax, targeting Pop!_OS 24.04 and Ubuntu 24.04.
+# dotfiles-deno-archive
 
-## Prerequisites
+A Deno and dax based dotfiles manager that installs packages and creates symlinks on Pop!_OS and Ubuntu.
 
-Install Deno:
+## Install
 
-```sh
-curl -fsSL https://deno.land/install.sh | sh
-```
+Install Deno and put its bin directory on the shell path. Then clone the repository.
 
-Add to your shell profile (`~/.bashrc` or `~/.zshrc`):
+## Usage
 
-```sh
-export DENO_INSTALL="$HOME/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
-```
+Preview with `deno task setup --dry-run`, then apply with `deno task setup`. Separate tasks exist for package installation, symlink creation, development tools and Nerd Fonts. All tasks accept a dry-run flag and a help flag.
 
-## Quick Start
+## Scope
 
-```sh
-git clone https://github.com/tarotene/dotfiles.git
-cd dotfiles
-deno task setup --dry-run   # Preview changes
-deno task setup             # Apply all changes
-```
+Included: shared TypeScript utilities (types, dry-run aware command execution, platform detection, colored output, argument parsing), executable task scripts, static configuration files used as symlink sources, declarative APT and Cargo package lists, tests, and agent rules.
 
-## Tasks
-
-| Task                          | Description                     |
-| ----------------------------- | ------------------------------- |
-| `deno task setup`             | Run all setup tasks in sequence |
-| `deno task install-packages`  | Install APT and Cargo packages  |
-| `deno task create-symlinks`   | Create config file symlinks     |
-| `deno task install-dev-tools` | Install development tools       |
-| `deno task install-fonts`     | Install Nerd Fonts from config  |
-
-All tasks support `--dry-run` (`-n`) and `--help` (`-h`).
-
-## Project Structure
-
-```
-lib/                     Shared TypeScript utilities
-  types.ts               Common type definitions
-  dry-run.ts             Dry-run aware command execution
-  platform.ts            OS/distro/WSL detection
-  output.ts              Colored output and result summary
-  args.ts                CLI argument parsing
-  mod.ts                 Barrel export
-scripts/                 Executable task scripts
-config/                  Static configuration files
-packages/declarative/    Declarative package lists
-tests/                   Test files
-```
+Not included: Snap, Flatpak, or pip system packages, and any macOS support.
 
 ## Development
 
-```sh
-deno task check          # Type-check
-deno task test           # Run tests
-deno fmt                 # Format code
-deno lint                # Lint code
-deno task compile        # Compile setup to single binary
-```
+Strict TypeScript on Deno with dax, using `deno task check`, `deno task test`, `deno fmt` and `deno lint`. A compile task builds the setup into a single binary. Design rules are simplicity, no any type, dry-run first and declarative data. The tool replaced earlier Bash and Zsh scripts.
 
-## Design Principles
+## License
 
-- **Simplicity** — No unnecessary abstractions. Scripts stay under 200 lines.
-- **Type safety** — Strict TypeScript with no `any`.
-- **Dry-run first** — All destructive operations support `--dry-run`.
-- **Declarative** — Package lists and symlinks defined as data, not code.
-- **APT + Cargo only** — No Snap, Flatpak, or pip for system packages.
+All rights reserved.
